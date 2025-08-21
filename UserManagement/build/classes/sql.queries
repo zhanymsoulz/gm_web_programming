@@ -1,0 +1,31 @@
+SELECT_ADMIN = SELECT * FROM admin WHERE username = ? AND password = ?
+INSERT_COURT=INSERT INTO courts (courtName, courtType, courtStatus, courtSize, maxPlayers) VALUES (?, ?, ?, ?, ?)
+SELECT_ALL_COURTS=SELECT * FROM courts
+DELETE_COURT=DELETE FROM courts WHERE courtName = ?
+UPDATE_COURT=UPDATE courts SET courtStatus = ? WHERE courtName = ?
+SELECT_COURT_BY_NAME= SELECT * FROM courts WHERE courtName = ?
+SELECT_COURTS=SELECT * FROM courts WHERE courtStatus = ? AND courtType = ?
+INSERT_MATERIAL = INSERT INTO materials (materialId, materialType, materialUsage, materialStatus, associatedCourt) VALUES (?, ?, ?, ?, ?)
+UPDATE_MATERIAL = UPDATE materials SET materialStatus = ?, associatedCourt=? WHERE materialId = ?
+SELECT_MATERIAL = SELECT * FROM materials WHERE materialId = ?
+SELECT_ALL_MATERIAL = SELECT * FROM materials
+INSERT_RESERVATION = INSERT INTO reservations (userId, reservationType, numberOfAdults, numberOfChildren, courtName, duration, price, discount, reservationDate, voucherId, session) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+SELECT_ALL_RESERVATIONS = SELECT * FROM reservations
+DELETE_RESERVATION = DELETE FROM reservations WHERE reservationId = ?
+UPDATE_RESERVATION = UPDATE reservations  SET numberOfAdults= ?,numberOfChildren = ?, courtName = ?, duration = ?, price = ?, discount = ?, reservationDate = ? WHERE reservationId = ?
+SELECT_RESERVATION_BY_ID = SELECT * FROM reservations WHERE reservationId = ?
+SELECT_RESERVATION_FOR_ADMIN = SELECT userId AS clientName, MIN(reservationDate) AS firstBookingDate, COUNT(*) AS numberOfBookings FROM reservations GROUP BY userId
+SELECT_FIRST_RESERVATION = SELECT MIN(reservationDate) AS firstDate FROM reservations WHERE userId = ?
+SELECT_NEXT_RESERVATION = SELECT MIN(reservationDate) AS nextDate FROM reservations WHERE userId = ? AND reservationDate > ?
+SELECT_ALL_RESERVATIONS_FOR_USER = SELECT * FROM reservations WHERE userId = ?
+SELECT_RESERVATIONS_BY_DATE_RANGE = SELECT reservationDate, reservationType, courtName, duration FROM reservations WHERE reservationDate BETWEEN ? AND ?
+INSERT_USERS_SQL = INSERT INTO users (email, name, birthDate, registrationDate) VALUES (?, ?, ?, ?)
+INSERT_CLIENTS_SQL= INSERT INTO clients (email, password) VALUES (?, ?)
+SELECT_USER_BY_EMAIL = SELECT email, name, registrationDate, birthDate FROM users WHERE email = ?
+SELECT_ALL_USERS = SELECT * FROM users
+DELETE_USERS_SQL = DELETE FROM users WHERE email = ?
+UPDATE_USERS_SQL = UPDATE users SET name = ?, birthDate = ?, registrationDate = ? WHERE email = ?
+SELECT_CLIENTS = SELECT * FROM clients WHERE email = ? AND password = ?
+INSERT_VOUCHER = INSERT INTO vouchers (user) VALUES (?)
+SELECT_VOUCHER = SELECT * FROM vouchers WHERE user=?
+SELECT_VOUCHER_BY_ID = SELECT * FROM vouchers WHERE voucherId=? 
